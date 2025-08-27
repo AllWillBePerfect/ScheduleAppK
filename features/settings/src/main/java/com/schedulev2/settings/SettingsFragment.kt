@@ -63,11 +63,11 @@ class SettingsFragment :
         binding.recyclerView.adapter = adapter
         adapter.items = concatenateSection()
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.appBarLayout) {v, insets ->
+        /*ViewCompat.setOnApplyWindowInsetsListener(binding.appBarLayout) {v, insets ->
             val statusBarHeight = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
             v.updatePadding(top = statusBarHeight)
             insets
-        }
+        }*/
 
 
 

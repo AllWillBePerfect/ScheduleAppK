@@ -4,7 +4,9 @@ import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.preference.PreferenceManager
 import com.schedulev2.clear.ClearFragment
 import com.schedulev2.data.repositories.AppConfigRepository
@@ -76,7 +78,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         activityRequiredSet.forEach { it.onCreated(this) }
         _binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(R.layout.activity_main)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        setContentView(binding.root)
 
 //        appConfigRepositoryV2.addMultipleGroupAndSetState("ктбо4-2")
 //        appConfigRepositoryV2.addMultipleGroupAndSetState("впк 1-8")
@@ -87,7 +91,7 @@ class MainActivity : AppCompatActivity() {
 //        enableEdgeToEdge()
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.updatePadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
         if (checkClear())

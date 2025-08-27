@@ -11,7 +11,7 @@ plugins {
 
 var versionMajor by extra(1)
 var versionMinor by extra(0)
-var versionPatch by extra(2)
+var versionPatch by extra(3)
 var versionClassifier: String? by extra(null)
 var isSnapshot by extra(false)
 
